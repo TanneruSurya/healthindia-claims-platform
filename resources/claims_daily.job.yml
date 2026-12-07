@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    claims_daily:
+      name: claims_daily
+      description: Daily claims pipeline (bronze -> silver -> gold)
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: load_date
+          default: "2024-07-15"
+      tasks:
+        - task_key: bronze_claims
+          notebook_task:
+            notebook_path: ../src/notebooks/01_bronze/bronze_claims.py
+        # silver and gold tasks are added by their tickets
